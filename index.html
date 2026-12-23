@@ -36,6 +36,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .col{max-width:560px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* A phone set to "Desktop site" lays this page out 980px wide and shrinks it to fit. Scale it back up so it fills the screen. */
+@media (pointer:coarse) and (orientation:portrait) and (min-width:900px){body>*{zoom:2.1}}
 </style>
 </head>
 <body>
@@ -355,14 +357,14 @@ function show(){
 function go(i, smooth){
   idx = Math.max(0, Math.min(last, i));
   slides[idx].scrollTop = 0;
-  deck.scrollTo({left: idx * deck.clientWidth, behavior: smooth && !calm ? 'smooth' : 'instant'});
+  slides[idx].scrollIntoView({inline: 'start', block: 'nearest', behavior: smooth && !calm ? 'smooth' : 'instant'});
   show();
 }
 deck.addEventListener('scroll', () => {
-  const i = Math.round(deck.scrollLeft / deck.clientWidth);
+  const i = Math.round(deck.scrollLeft / (deck.scrollWidth / slides.length));
   if (i !== idx && slides[i]) { idx = i; show(); }
 }, {passive: true});
-addEventListener('resize', () => deck.scrollTo({left: idx * deck.clientWidth, behavior: 'instant'}));
+addEventListener('resize', () => slides[idx].scrollIntoView({inline: 'start', block: 'nearest', behavior: 'instant'}));
 $('next').onclick = () => go(idx + 1, true);
 $('back').onclick = () => go(idx - 1, true);
 addEventListener('keydown', e => {
