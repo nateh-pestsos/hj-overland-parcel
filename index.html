@@ -244,6 +244,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .how summary{font-weight:600;font-size:17px;padding:10px 14px;cursor:pointer}
 .how ol{margin:0;padding:0 14px 12px 38px;display:grid;gap:8px;font-size:17px;line-height:1.4}
 .how ol b{font-weight:600}
+.applink{display:inline-flex;align-items:center;gap:6px;background:var(--bar);color:#f6eedf;font-weight:600;text-decoration:none;border-radius:9px;padding:7px 12px;margin:4px 0 2px;box-shadow:0 2px 0 #1e1712;white-space:nowrap}
+.applink svg{width:18px;height:18px;vertical-align:0;stroke-width:2.2}
+.weblink{font:400 15px/1.5 var(--ui);color:var(--ink);overflow-wrap:anywhere}
+.weblink a{color:var(--h);font-weight:500}
 .how svg{width:20px;height:20px;vertical-align:-4px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .parcel .note{font:400 15px/1.5 var(--ui);color:var(--muted)}
 .fine{font-size:13px;color:var(--muted);text-align:center;padding-top:8px}
@@ -260,7 +264,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <details class="how" id="ios" open>
       <summary>On an iPhone or iPad</summary>
       <ol>
-        <li>Tap <b>Open Family Roots</b> below.</li>
+        <li>Tap this button: <a class="applink" href="https://nateh-pestsos.github.io/our-family-stories/">Open Family Roots<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         <li>Tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M7 11H5.5v9.5h13V11H17"/></svg>. If you don't see it, tap <b>•••</b> first.</li>
         <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
         <li>Tap <b>Add</b>.</li>
@@ -269,12 +273,13 @@ button{font:inherit;color:inherit;cursor:pointer}
     <details class="how" id="android" open>
       <summary>On an Android phone</summary>
       <ol>
-        <li>Tap <b>Open Family Roots</b> below.</li>
+        <li>Tap this button: <a class="applink" href="https://nateh-pestsos.github.io/our-family-stories/">Open Family Roots<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         <li>Tap the three dots <b>⋮</b> at the top right.</li>
         <li>Tap <b>Add to Home screen</b>. It may say <b>Install app</b>.</li>
         <li>Tap <b>Install</b> or <b>Add</b>.</li>
       </ol>
     </details>
+    <p class="weblink">The link, if you want it for later: <a href="https://nateh-pestsos.github.io/our-family-stories/">nateh-pestsos.github.io/our-family-stories</a></p>
     <p class="note">Family Roots then has its own icon on your phone, like any other app. These steps are inside the app too: tap the <b>i</b> in the circle at the top.</p>
   </div>
   <p class="fine">H&amp;J Overland Parcel is made up. The stories are true.</p>
@@ -327,7 +332,7 @@ slides.forEach(s => { if (s.dataset.date) s.querySelector('.ago').textContent = 
 const ua = navigator.userAgent;
 const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 if (isIOS) $('android').open = false;
-else if (/Android/.test(ua)) $('ios').open = false;
+else if (/Android/.test(ua) || (/Linux/.test(ua) && !/CrOS/.test(ua) && navigator.maxTouchPoints > 0)) $('ios').open = false;
 
 // the package is delivered once the reader reaches the delivery page; it stays delivered
 let delivered = false;
